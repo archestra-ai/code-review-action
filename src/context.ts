@@ -53,13 +53,7 @@ export interface AccessRefusalInfo {
 }
 
 export type ActionStatus =
-  | "success"
-  | "skipped"
-  | "nothing-to-do"
-  | "unauthorized"
-  | "unavailable"
-  | "aborted"
-  | "error";
+  "success" | "skipped" | "nothing-to-do" | "unauthorized" | "unavailable" | "aborted" | "error";
 
 export interface ActionResult {
   status: ActionStatus;

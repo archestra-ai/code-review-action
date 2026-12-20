@@ -6,6 +6,9 @@ workflows:
     '.github/workflows/ci.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-node@v7.2.0'
+    '.github/workflows/pr-title-linter.yml':
+        - 'archestra-ai/.github@v2.0.0'
+    '.github/workflows/release-please.yml': []
     '.github/workflows/resolve-actor-token.yml': []
 dependencies:
     'actions/checkout@v7.0.1':
@@ -18,3 +21,22 @@ dependencies:
         commit: 'sha1-8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce'
         owner_id: 44036562
         repo_id: 189476904
+    'archestra-ai/.github@v2.0.0':
+        ref: 'v2.0.0'
+        commit: 'sha1-e4b8b7cb0f96d4bc4b66bf76f0ce2d770402ce9b'
+        owner_id: 216022683
+        repo_id: 1192166927
+        uses:
+            - 'grafana/shared-workflows@70c40e5b6522c854a55334124545261cae3d4c73'
+    'grafana/shared-workflows@70c40e5b6522c854a55334124545261cae3d4c73':
+        ref: 'main'
+        commit: 'sha1-70c40e5b6522c854a55334124545261cae3d4c73'
+        owner_id: 7195757
+        repo_id: 682297649
+        uses:
+            - 'oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6'
+    'oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6':
+        ref: 'v2.2.0'
+        commit: 'sha1-0c5077e51419868618aeaa5fe8019c62421857d6'
+        owner_id: 108928776
+        repo_id: 512644635

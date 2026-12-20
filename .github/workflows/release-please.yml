@@ -1,0 +1,35 @@
+name: Release Please
+
+# Releases this action with Release Please. Merges to main keep one
+# "chore(main): release X.Y.Z" pull request up to date with the next version
+# (from the conventional commit titles since the last release: feat bumps the
+# minor, fix and the rest the patch, a breaking change the major), the
+# package.json version and the changelog. Merging it creates the vX.Y.Z tag on
+# that commit and its GitHub release. Nobody tags by hand: only the release
+# App may create v* tags (archestra-ai/infra, github/org/rulesets.tf), and
+# releases are immutable. Callers pin a release's full commit SHA.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: release-please
+  # Never cancel: a half-run Release Please leaves the manifest and the open
+  # release PR disagreeing about the next version.
+  cancel-in-progress: false
+
+jobs:
+  release-please:
+    name: Maintain release PRs
+    permissions:
+      id-token: write # Mints the release App token through workload federation; it writes with that token only.
+    uses: archestra-ai/.github/.github/workflows/release-please.yml@e4b8b7cb0f96d4bc4b66bf76f0ce2d770402ce9b # v2.0.0
+    with:
+      # Archestra Code Review Releaser, installed on this repository only. It
+      # has no private key: its workload federation policy trusts this file
+      # on main. The environment keeps every other branch out.
+      client-id: ${{ vars.ARCHESTRA_CODE_REVIEW_RELEASER_GITHUB_APP_CLIENT_ID }}
+      environment: releaser

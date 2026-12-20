@@ -1,0 +1,30 @@
+name: PR Title Linter
+
+# Pull request titles become the squash commits Release Please reads, so they
+# follow the organization's Conventional Commits rules
+# (archestra-ai/.github, actions/lint-pr-title/commitlint.config.js).
+on:
+  pull_request:
+    types:
+      - opened
+      - edited
+      - reopened
+      - synchronize
+  # The shared action passes on merge_group, where there is no title to lint.
+  merge_group:
+
+permissions: {}
+
+concurrency:
+  group: "pr-title-linter-${{ github.event.pull_request.number || github.event.merge_group.head_sha || github.ref }}"
+  cancel-in-progress: true
+
+jobs:
+  lint-pr-title:
+    name: PR Title Linter
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Lint PR title
+        uses: archestra-ai/.github/actions/lint-pr-title@v2.0.0

@@ -15,8 +15,7 @@ export interface AttemptRecord {
 }
 
 export type AttemptOutcome<T> =
-  | { ok: true; value: T; record: AttemptRecord }
-  | { ok: false; classification: Classification; record: AttemptRecord };
+  { ok: true; value: T; record: AttemptRecord } | { ok: false; classification: Classification; record: AttemptRecord };
 
 export interface LaunchResult<T> {
   ok: boolean;

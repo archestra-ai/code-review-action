@@ -28,7 +28,7 @@ jobs:
         github.event_name == 'pull_request' ||
         (github.event.sender.type != 'Bot' && contains(github.event.comment.body, '/archestra'))
       )
-    uses: archestra-ai/code-review-action/.github/workflows/resolve-actor-token.yml@v1 # Pin to the commit of a release tag, for example @<sha> # v0.3.0.
+    uses: archestra-ai/code-review-action/.github/workflows/resolve-actor-token.yml@<sha> # vX.Y.Z: pin the full commit SHA of a release.
 
   review:
     name: Archestra Review
