@@ -9,12 +9,7 @@ import { errorMessage } from "../util";
 // with a GitHub token of the review App for this repository.
 
 export type AccessRefusal =
-  | "not_linked"
-  | "ambiguous_link"
-  | "not_trusted"
-  | "not_author"
-  | "forbidden"
-  | "unavailable";
+  "not_linked" | "ambiguous_link" | "not_trusted" | "not_author" | "forbidden" | "unavailable";
 
 export type ExchangeResult =
   | {

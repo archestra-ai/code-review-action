@@ -160,6 +160,7 @@ When `/archestra fix-ci` runs, it classifies failing checks into categories:
 ### 1. Archestra Gateway
 
 Create an MCP gateway in Archestra (e.g. `https://<your-archestra>/v1/mcp/code-review`) with these Remote Agents tools:
+
 - `start_agent_run`, `get_agent_run`, `steer_agent_run`, `cancel_agent_run`
 - `read_workspace_file`, `write_workspace_file`, `transfer_credential`, `delete_workspace`
 
@@ -170,6 +171,7 @@ If Guardrails is enabled, configure it to allow external client connections from
 ### 2. Review Agents
 
 Create one or more Archestra agents with dedicated runtimes:
+
 - Configure different model providers across agents to enable failover.
 - Grant **Can use** permissions to members or teams using the action.
 - For private repositories, provide a read-only token via `clone-token`.
@@ -179,6 +181,7 @@ Create one or more Archestra agents with dedicated runtimes:
 Choose one of two ways.
 
 **Sign in with the job's identity (`archestra-auth: github-actions`).** No tokens in GitHub. The job sends its GitHub Actions identity token to Archestra. Archestra runs the review as the GitHub user who started the run, and only when that user has connected GitHub to Archestra through your organization's GitHub App. It also returns that App's token for this repository, so reviews post as the App, which can resolve review threads. Older Archestra versions accept only the pull request author.
+
 1. In Archestra, add the GitHub App as a credential and let users connect their GitHub accounts to it.
 2. On the review gateway, turn on GitHub Actions access: pick the App, and list the repositories and the trusted workflow (the `job_workflow_ref` of the job that runs this action).
 3. Give the job `id-token: write` and set `archestra-auth: github-actions`.
@@ -186,6 +189,7 @@ Choose one of two ways.
 An author who has not connected GitHub, or whose Archestra account cannot use the gateway, is skipped without a note: the job passes, and only its log and summary say why. A run that someone else started (a push to the author's branch, a bot updating it) is skipped without a note too; the author's next push gets the review. For other refusals, such as GitHub connected to two Archestra accounts or a repository the gateway does not trust, the review comment gets a short note instead of a review, and `status` is `unauthorized`.
 
 **Personal platform tokens (`archestra-auth: token`, the default).** Each user creating PRs or triggering commands needs an Archestra platform token:
+
 1. Generate a platform token in Archestra Personal Settings.
 2. Add it as an organization or repository secret: `ARCHESTRA_TOKEN_<LOGIN>` (uppercase GitHub username with hyphens replaced by underscores, e.g. `ARCHESTRA_TOKEN_OCTO_CAT`).
 
@@ -194,6 +198,7 @@ _Optional_: Configure `fallback-token` with a shared team token to support contr
 ### 4. GitHub App (Fix Modes)
 
 To allow agents to push fixes and trigger follow-up CI runs:
+
 1. Create a GitHub App with repository permissions:
    - **Contents: write**
    - **Pull requests: write**
