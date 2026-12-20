@@ -86,7 +86,7 @@ jobs:
           permission-pull-requests: write
           permission-actions: read
       - if: steps.token.outputs.available == 'true'
-        uses: archestra-ai/code-review-action@v1 # Pin to the commit of a release tag, for example @<sha> # v0.3.0.
+        uses: archestra-ai/code-review-action@<sha> # vX.Y.Z: pin the full commit SHA of a release.
         with:
           archestra-gateway-url: ${{ inputs.gateway-url }}
           archestra-token: ${{ secrets.ARCHESTRA_TOKEN }}

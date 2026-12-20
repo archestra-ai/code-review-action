@@ -33,7 +33,7 @@ permissions: {}
 
 jobs:
   actor:
-    uses: archestra-ai/code-review-action/.github/workflows/resolve-actor-token.yml@v1
+    uses: archestra-ai/code-review-action/.github/workflows/resolve-actor-token.yml@<sha> # vX.Y.Z
 
   review:
     needs: actor
@@ -112,7 +112,7 @@ jobs:
           private-key: ${{ secrets.APP_PRIVATE_KEY }}
 
       - if: steps.token.outputs.available == 'true'
-        uses: archestra-ai/code-review-action@v1
+        uses: archestra-ai/code-review-action@<sha> # vX.Y.Z
         with:
           archestra-gateway-url: https://archestra.example.com/v1/mcp/code-review
           archestra-token: ${{ secrets.ARCHESTRA_TOKEN }}
@@ -120,6 +120,16 @@ jobs:
 ```
 
 See [examples/archestra-runtime-review.yml](examples/archestra-runtime-review.yml) for a full setup with filters.
+
+## Versions
+
+Pin the action and `resolve-actor-token.yml` to the full commit SHA of a
+[release](https://github.com/archestra-ai/code-review-action/releases), with the
+version as a comment (`@<sha> # vX.Y.Z`); Dependabot updates both. Releases are
+made by Release Please from the conventional commit titles merged to `main`
+([CHANGELOG](CHANGELOG.md)): the `vX.Y.Z` tags are created only by the
+repository's release App and never move, and releases are immutable. The old
+floating `v1` tag no longer follows new releases.
 
 ## Commands
 
