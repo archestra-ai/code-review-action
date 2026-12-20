@@ -1,6 +1,6 @@
 {
   "files": {
-    "includes": ["**", "!dist", "!node_modules", "!.build", "!schemas", "!coverage"]
+    "includes": ["**", "!dist", "!node_modules", "!.build", "!schemas", "!coverage", "!CHANGELOG.md"]
   },
   "formatter": {
     "enabled": true,
