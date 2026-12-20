@@ -1,5 +1,30 @@
 # Changelog
 
+## [0.12.2](https://github.com/archestra-ai/code-review-action/compare/v0.12.1...v0.12.2) (2026-12-20)
+
+
+### Bug Fixes
+
+* rebuild dist for undici 8 ([#56](https://github.com/archestra-ai/code-review-action/issues/56)) ([6a43dfc](https://github.com/archestra-ai/code-review-action/commit/6a43dfce50b9ccc7f169775791d62ae9113cefaf))
+
+
+### Dependencies
+
+* bump @types/node from 24.19.2 to 26.6.6 ([#48](https://github.com/archestra-ai/code-review-action/issues/48)) ([d168d5c](https://github.com/archestra-ai/code-review-action/commit/d168d5c9cd4b164cf1d7df8d02ff924fad24ce68))
+* bump actions/setup-node ([#45](https://github.com/archestra-ai/code-review-action/issues/45)) ([a042f37](https://github.com/archestra-ai/code-review-action/commit/a042f37604b411a176543108bba7b402f3982c1d))
+* bump actions/setup-node ([#51](https://github.com/archestra-ai/code-review-action/issues/51)) ([20fee38](https://github.com/archestra-ai/code-review-action/commit/20fee38ac1c1f8b69a9fdfd26043da0df77c57dc))
+* bump the npm-dependencies group across 1 directory with 3 updates ([#49](https://github.com/archestra-ai/code-review-action/issues/49)) ([8d94267](https://github.com/archestra-ai/code-review-action/commit/8d942679f4dfc38847c24bef88ccb6440ed9e42f))
+* bump undici from 6.29.1 to 8.14.1 ([#47](https://github.com/archestra-ai/code-review-action/issues/47)) ([1e24e88](https://github.com/archestra-ai/code-review-action/commit/1e24e881bd89d98547d089794ba86d5637a2e097))
+* bump vite from 8.3.5 to 8.4.4 ([#52](https://github.com/archestra-ai/code-review-action/issues/52)) ([5f3a853](https://github.com/archestra-ai/code-review-action/commit/5f3a853f8b753980a748d3992e077bad23f5c2af))
+
+
+### CI/CD
+
+* **deps:** add a Dependabot config with a seven-day cooldown ([#44](https://github.com/archestra-ai/code-review-action/issues/44)) ([798eae2](https://github.com/archestra-ai/code-review-action/commit/798eae2de2c77d4c0f19ef5e4dbdde0cc748c035))
+* leave the Release Please changelog out of Biome ([#55](https://github.com/archestra-ai/code-review-action/issues/55)) ([a62863a](https://github.com/archestra-ai/code-review-action/commit/a62863a9a710e41991cfd64b2480e53386cab14f))
+* lock GitHub Actions dependencies in a workflow lockfile ([#50](https://github.com/archestra-ai/code-review-action/issues/50)) ([8c1a3ad](https://github.com/archestra-ai/code-review-action/commit/8c1a3adecd2439f05837fdc4afaa6a2b0ece5087))
+* release with Release Please through a keyless release App ([#53](https://github.com/archestra-ai/code-review-action/issues/53)) ([36c1e70](https://github.com/archestra-ai/code-review-action/commit/36c1e703a5901c3749f4de1d6c9fe1bcc55360ec))
+
 ## 0.12.1 (2026-11-05)
 
 - With `archestra-auth: github-actions`, an author who has not connected GitHub to Archestra (or whose connection expired or was revoked), or whose Archestra account cannot use the review gateway, is now skipped without a note and without a warning: `status` is `skipped`, and only the job log and summary say why. Before, the action tried to post a note in the review comment and ended with `status` `unauthorized`, which a workflow that requires a completed review reported as a failure. Other refusals (GitHub connected to two Archestra accounts, a repository or workflow the gateway does not trust) still end with `unauthorized` and a note.
